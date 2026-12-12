@@ -24,18 +24,18 @@ RELEASE=$(sed -n 's/^PKG_RELEASE:=//p' "$SOURCE_DIR/Makefile" | tr -d ' \t\r\n' 
 [ -z "$RELEASE" ] && RELEASE="1"
 
 PKG_NAME=$(sed -n 's/^PKG_NAME:=//p' "$SOURCE_DIR/Makefile" | tr -d ' \t\r\n' || true)
-[ -z "$PKG_NAME" ] && PKG_NAME="luci-app-meta"
+[ -z "$PKG_NAME" ] && PKG_NAME="luci-app-concord"
 
 TITLE=$(sed -n 's/^LUCI_TITLE:=//p' "$SOURCE_DIR/Makefile" | tr -d '\r\n' || true)
-[ -z "$TITLE" ] && TITLE="Meta 配置与服务管理面板"
+[ -z "$TITLE" ] && TITLE="Concord 配置与服务管理面板"
 
 # OpenWrt 依赖声明转换
 DEPENDS_RAW=$(sed -n 's/^LUCI_DEPENDS:=//p' "$SOURCE_DIR/Makefile" | tr -d '+' | tr -d '\r\n' || true)
-[ -z "$DEPENDS_RAW" ] && DEPENDS_RAW="luci-base rpcd jshn jsonfilter curl mihomo"
+[ -z "$DEPENDS_RAW" ] && DEPENDS_RAW="luci-base rpcd jshn jsonfilter curl ca-bundle"
 
 # 构造 apk 依赖 (空格分隔) 与 opkg 依赖 (逗号分隔)
 APK_DEPENDS="$DEPENDS_RAW"
-IPK_DEPENDS=$(echo "$DEPENDS_RAW" | tr ' ' ', ')
+IPK_DEPENDS=$(echo "$DEPENDS_RAW" | sed 's/  */, /g')
 
 LICENSE=$(sed -n 's/^PKG_LICENSE:=//p' "$SOURCE_DIR/Makefile" | tr -d ' \t\r\n' || true)
 [ -z "$LICENSE" ] && LICENSE="MIT"
@@ -44,7 +44,7 @@ APK_VERSION="${TAG}-r${RELEASE}"
 IPK_VERSION="${TAG}-${RELEASE}"
 
 # 3. 组织构建产物目录
-WORK=$(mktemp -d "${RUNNER_TEMP:-/tmp}/meta-package.XXXXXX")
+WORK=$(mktemp -d "${RUNNER_TEMP:-/tmp}/concord-package.XXXXXX")
 MAIN="$WORK/main"
 mkdir -p "$MAIN/www"
 
@@ -54,9 +54,9 @@ mkdir -p "$MAIN/www"
 # 规范基础文件权限
 find "$MAIN" -type d -exec chmod 0755 {} +
 find "$MAIN" -type f -exec chmod 0644 {} +
-[ -f "$MAIN/usr/libexec/rpcd/luci.mihomo" ] && chmod 0755 "$MAIN/usr/libexec/rpcd/luci.mihomo"
-[ -f "$MAIN/usr/libexec/mihomo-panel-worker" ] && chmod 0755 "$MAIN/usr/libexec/mihomo-panel-worker"
-[ -f "$MAIN/etc/init.d/mihomo" ] && chmod 0755 "$MAIN/etc/init.d/mihomo"
+[ -f "$MAIN/usr/libexec/rpcd/luci.concord" ] && chmod 0755 "$MAIN/usr/libexec/rpcd/luci.concord"
+[ -f "$MAIN/usr/libexec/concord-panel-worker" ] && chmod 0755 "$MAIN/usr/libexec/concord-panel-worker"
+[ -f "$MAIN/etc/init.d/concord" ] && chmod 0755 "$MAIN/etc/init.d/concord"
 # ==========================================
 # 4. 构建 OpenWrt APK (v3)
 # ==========================================
@@ -105,7 +105,7 @@ build_apk() {
     --info "arch:noarch" \
     --info "license:$LICENSE" \
     --info "origin:$PKG_NAME" \
-    --info "url:https://github.com/dep0rt/luci-app-meta" \
+    --info "url:https://github.com/wfh-cool/luci-app-concord" \
     --info "description:$TITLE" \
     --info "depends:$APK_DEPENDS" \
     --script "post-install:$hooks/post-install" \

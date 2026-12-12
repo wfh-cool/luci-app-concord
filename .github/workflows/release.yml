@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: release-meta
+  group: release-concord
   cancel-in-progress: false
 
 defaults:
@@ -37,8 +37,9 @@ jobs:
           persist-credentials: false
 
       - name: 解析版本号与固定 Tag
+        env:
+          USER_INPUT: ${{ inputs.tag }}
         run: |
-          USER_INPUT="${{ inputs.tag }}"
           if [ -z "$USER_INPUT" ]; then
             PKG_VER="v1.2"
           else
@@ -49,8 +50,8 @@ jobs:
             fi
           fi
 
-          # Tag 固定为 meta
-          FIXED_TAG="meta"
+          # Tag 固定为 concord
+          FIXED_TAG="concord"
 
           if [ -f ".github/scripts/build.sh" ]; then
             sed -i '/RELEASE_TAG.*=~/,/exit 1;}/d' .github/scripts/build.sh
@@ -94,7 +95,7 @@ jobs:
         run: |
           BUILD_SHA=$(git rev-parse HEAD)
 
-          # 1. 检查并删除已存在的同名 Release 及对应的 Tag (meta)
+          # 1. 检查并删除已存在的同名 Release 及对应的 Tag (concord)
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo "检测到已存在 Release [$RELEASE_TAG]，正在清理..."
             gh release delete "$RELEASE_TAG" --yes --cleanup-tag
@@ -108,9 +109,9 @@ jobs:
             EXTRA_FLAGS+=(--prerelease)
           fi
 
-          # 3. 发布固定 Tag 为 meta
+          # 3. 发布固定 Tag 为 concord
           gh release create "$RELEASE_TAG" dist/*.apk dist/*.ipk \
             --target "$BUILD_SHA" \
-            --title "luci-app-meta" \
+            --title "luci-app-concord" \
             --generate-notes \
             "${EXTRA_FLAGS[@]}"
