@@ -1,0 +1,62 @@
+/* Only content sizing and wrapping; LuCI themes own colors, tabs and controls. */
+#concord-cache-start {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+#concord-panel .cbi-value:has(#concord-autostart) {
+  display: flex;
+  align-items: center;
+}
+#concord-panel textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  font-family: monospace;
+  resize: vertical;
+}
+#concord-panel .concord-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+#concord-panel .cbi-page-actions {
+  justify-content: flex-end;
+}
+#concord-panel .cbi-value-field {
+  overflow-wrap: anywhere;
+}
+.concord-output {
+  max-height: 20em;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#concord-panel .concord-check-notice {
+  margin: 0.5em 0;
+  padding: 0.6em 0.8em;
+  border-radius: 4px;
+}
+#concord-panel .concord-check-notice[hidden] {
+  display: none;
+}
+#concord-panel .concord-dirty {
+  font-weight: 700 !important;
+  font-size: 1em !important;
+}
+#concord-panel #custom-download-url,
+#concord-panel #custom-core-url {
+  box-sizing: border-box;
+  width: 520px;
+  max-width: 100%;
+  margin-right: 0.5em;
+}
+/* 黄色警示按钮（重启） */
+#concord-panel .cbi-button-warning {
+  color: #d97706 !important;
+  border-color: rgba(217, 119, 6, 0.35) !important;
+}
+#concord-panel .cbi-button-warning:hover {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  color: #f59e0b !important;
+}

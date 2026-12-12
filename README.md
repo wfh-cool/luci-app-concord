@@ -1,6 +1,8 @@
 # luci-app-concord
 
-在 OpenWrt 的「服务 → Concord」中管理独立运行的 Concord。支持启动、停止、重启、开机自启、编辑与校验 YAML、下载配置、查看系统日志、清理 Fake-IP 缓存和更新内核。
+在 OpenWrt 的「服务 → Concord」中管理独立运行的 Concord。支持启动、停止、重启、开机自启、编辑与校验 YAML、下载配置、查看内核日志、清理 Fake-IP 缓存和更新内核。
+
+Concord 的标准输出和错误输出写入 `/tmp/concord-panel/core.log`，不再由 procd 转发到系统日志。每 5 秒检查一次，达到 256 KiB 时保留末尾 32 KiB 到 `core.log.1` 并清空当前文件。路由器重启后日志清空。
 
 ## 安装
 

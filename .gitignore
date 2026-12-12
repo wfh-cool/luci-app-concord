@@ -2,5 +2,4 @@
 /test-results/
 *.ipk
 *.apk
-/dist/
 /build.log
