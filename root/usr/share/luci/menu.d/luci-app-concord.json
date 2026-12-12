@@ -1,0 +1,8 @@
+{
+  "admin/services/concord": {
+    "title": "Concord",
+    "order": 60,
+    "action": { "type": "view", "path": "concord/panel" },
+    "depends": { "acl": ["luci-app-concord"] }
+  }
+}

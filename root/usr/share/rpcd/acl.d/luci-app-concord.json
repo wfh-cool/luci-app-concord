@@ -1,0 +1,13 @@
+{
+  "luci-app-concord": {
+    "description": "管理 concord 配置与服务",
+    "read": {
+      "ubus": { "luci.concord": ["status", "read", "logs", "cache"] },
+      "uci": ["concord"]
+    },
+    "write": {
+      "ubus": { "luci.concord": ["check", "save", "action", "autostart", "upload", "download", "update_core", "save_url"] },
+      "uci": ["concord"]
+    }
+  }
+}
